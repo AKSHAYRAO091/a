@@ -51,6 +51,7 @@ import { useSupportedExchanges } from '@/hooks/useSupportedExchanges'
 import { useAuthStore } from '@/stores/authStore'
 import { onModeChange } from '@/stores/themeStore'
 import type { Order, OrderStats } from '@/types/trading'
+import { ErrorBoundary } from '@/components/error-boundary/ErrorBoundary'
 
 function formatTime(timestamp: string): string {
   if (!timestamp) return '-'
@@ -96,7 +97,7 @@ const statusConfig: Record<string, { icon: typeof CheckCircle2; color: string; l
   open: { icon: Clock, color: 'text-blue-500', label: 'open' },
 }
 
-export default function OrderBook() {
+function OrderBookPage() {
   const { apiKey, user } = useAuthStore()
   const { isCrypto } = useSupportedExchanges()
   const formatCurrency = useMemo(() => makeFormatCurrency(user?.broker), [user?.broker])
@@ -772,6 +773,14 @@ export default function OrderBook() {
         </DialogContent>
       </Dialog>
     </div>
+  )
+}
+
+export default function OrderBook() {
+  return (
+    <ErrorBoundary>
+      <OrderBookPage />
+    </ErrorBoundary>
   )
 }
 

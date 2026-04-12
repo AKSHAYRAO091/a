@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { onModeChange } from '@/stores/themeStore'
+import { ErrorBoundary } from '@/components/error-boundary/ErrorBoundary'
 
 interface MarginData {
   availablecash: string
@@ -58,7 +59,7 @@ function getPnLBadgeVariant(value: string | number): 'default' | 'destructive' |
   return 'secondary'
 }
 
-export default function Dashboard() {
+function DashboardPage() {
   const [marginData, setMarginData] = useState<MarginData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -470,5 +471,13 @@ export default function Dashboard() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function Dashboard() {
+  return (
+    <ErrorBoundary>
+      <DashboardPage />
+    </ErrorBoundary>
   )
 }

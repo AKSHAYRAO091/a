@@ -30,12 +30,13 @@ import { useAuthStore } from '@/stores/authStore'
 import { onModeChange } from '@/stores/themeStore'
 import type { Holding, HoldingsStats } from '@/types/trading'
 import { showToast } from '@/utils/toast'
+import { ErrorBoundary } from '@/components/error-boundary/ErrorBoundary'
 
 function formatPercent(value: number): string {
   return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`
 }
 
-export default function Holdings() {
+function HoldingsPage() {
   const { apiKey, user } = useAuthStore()
   const formatCurrency = useMemo(() => makeFormatCurrency(user?.broker), [user?.broker])
   const [holdings, setHoldings] = useState<Holding[]>([])
@@ -418,5 +419,13 @@ export default function Holdings() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function Holdings() {
+  return (
+    <ErrorBoundary>
+      <HoldingsPage />
+    </ErrorBoundary>
   )
 }
